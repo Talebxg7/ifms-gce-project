@@ -1,4 +1,4 @@
-# GCE Fleet Management System (IFMS Demo)
+# GCE Fleet Management System (IFMS)
 
 A full-stack fleet management web application inspired by **GCE Jordan's Integrated Fleet Management System (GCE-IFMS)**.
 
