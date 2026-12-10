@@ -15,7 +15,7 @@ A full-stack fleet management web application inspired by **GCE Jordan's Integra
 
 - **Framework:** Next.js 14 (App Router, React 18)
 - **Styling:** Tailwind CSS, Lucide Icons
-- **Database:** SQLite (`better-sqlite3`) — automatically created and seeded on first run
+- **Database:** SQLite (`better-sqlite3`) - automatically created and seeded on first run
 - **Mapping:** Leaflet & React-Leaflet (OpenStreetMap)
 
 ## Getting Started
