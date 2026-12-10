@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+.vm {
+  position: relative;
+  width: 44px;
+  height: 54px;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+  transition: transform 0.15s;
+}
+.vm.selected {
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 6px #7c3aed) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+}
+.vm-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.vm-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+.vm.idle .vm-icon {
+  color: #1a1f3d;
+}
+.vm.alert::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #dc2626;
+  z-index: -1;
+  animation: vm-pulse 1.6s ease-out infinite;
+}
+@keyframes vm-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

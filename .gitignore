@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# SQLite temporary journal files (keep fleet.db tracked for demo data)
+fleet.db-journal
+fleet.db-wal
+fleet.db-shm
+
+# Environment & OS files
+.env*.local
+.DS_Store
+Thumbs.db
