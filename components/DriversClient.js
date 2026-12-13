@@ -20,10 +20,10 @@ function getInitials(driverName) {
 }
 
 export default function DriversClient({ drivers }) {
-    const [showAddModal, setShowAddModal] = useState(false);
-    const [searchText, setSearchText] = useState('');
-    const [statusFilter, setStatusFilter] = useState('all');
-    const [selectedDriver, setSelectedDriver] = useState(null);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [searchText, setSearchText] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [selectedDriver, setSelectedDriver] = useState(null);
 
   const filterChips = [
     { key: 'all', label: 'All' },
@@ -257,6 +257,7 @@ export default function DriversClient({ drivers }) {
       <label className="block text-xs text-blue-200">Phone</label>
       <input
         name="phone"
+        required
         placeholder="e.g. 079*******"
         className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2 text-white outline-none ring-1 ring-white/20 focus:ring-gce"
       />

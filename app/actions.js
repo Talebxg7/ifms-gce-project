@@ -135,7 +135,7 @@ export async function createDriverAction(formData) {
     return;
   }
 
-  createDriver(name, phone, username, password);
+  createDriver(name, password, username, phone);
   revalidatePath('/manager/drivers');
   revalidatePath('/manager/vehicles');
 }
