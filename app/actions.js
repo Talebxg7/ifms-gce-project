@@ -1,22 +1,21 @@
 'use server';
- import { revalidatePath} from 'next/cache';
- import { redirect } from 'next/navigation';
- import { createOrder,
-   updateOrderStatus,
-   getUserByUsername,
-   moveActiveVehicles,
-   completeOrder,
-   acknowledgeAlert,
-   hasActiveTrip,
-   createDriver,
-   createVehicle,
-   isVehicleAvailable
-    } from '@/lib/db';
- import { createSession, destroySession, getCurrentUser } from '@/lib/auth';
- import { verifyPassword } from '@/lib/password';
+import { revalidatePath } from 'next/cache';
+import { clerkClient } from '@clerk/nextjs/server';
+import {
+  createOrder,
+  updateOrderStatus,
+  moveActiveVehicles,
+  completeOrder,
+  acknowledgeAlert,
+  hasActiveTrip,
+  createDriver,
+  createVehicle,
+  isVehicleAvailable,
+} from '@/lib/db';
+import { getCurrentUser } from '@/lib/auth';
 
 export async function setOrderStatusAction(orderId, status) {
-   const user = getCurrentUser();
+   const user = await getCurrentUser();
 
   if (!user || user.role !== 'manager') {
     return;
@@ -31,27 +30,8 @@ export async function setOrderStatusAction(orderId, status) {
   revalidatePath('/driver')
 }
 
-export async function loginAction(formData) {
-  const username = formData.get('username').trim().toLowerCase();
-  const password = formData.get('password');
-
-  const user = getUserByUsername(username);
-
-  if (!user || !verifyPassword(password, user.password)) {
-    redirect('/login?error=1');
-  }
-
-  createSession(user.id);
-  redirect(user.role === 'manager' ? '/manager' : '/driver');
-}
-
-export async function logoutAction() {
-  destroySession();
-  redirect('/login');
-}
-
 export async function createTripRequestAction(formData) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
 
   if (!user || user.role !== 'driver') {
     return;
@@ -81,7 +61,7 @@ export async function createTripRequestAction(formData) {
 }
 
 export async function simulateStepAction() {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
 
   if (!user || user.role !== 'manager') {
     return;
@@ -94,7 +74,7 @@ export async function simulateStepAction() {
 }
 
 export async function acknowledgeAlertAction(alertId) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
 
   if (!user || user.role !== 'manager') {
     return;
@@ -105,7 +85,7 @@ export async function acknowledgeAlertAction(alertId) {
 }
 
 export async function completeOrderAction(orderId) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
 
   if (!user || user.role !== 'driver') {
     return;
@@ -120,7 +100,7 @@ export async function completeOrderAction(orderId) {
 }
 
 export async function createDriverAction(formData) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
 
   if (!user || user.role !== 'manager') {
     return;
@@ -135,13 +115,30 @@ export async function createDriverAction(formData) {
     return;
   }
 
-  createDriver(name, password, username, phone);
+  let clerkUserId = null;
+
+  try {
+    const client = await clerkClient();
+    const createdClerkUser = await client.users.createUser({
+      username,
+      password,
+      firstName: name,
+      skipPasswordChecks: true,
+      publicMetadata: { role: 'driver' },
+    });
+    clerkUserId = createdClerkUser.id;
+  } catch (error) {
+    console.error('Failed to create Clerk user for driver:', error);
+    return;
+  }
+
+  createDriver(name, phone, username, password, clerkUserId);
   revalidatePath('/manager/drivers');
   revalidatePath('/manager/vehicles');
 }
 
 export async function createVehicleAction(formData) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
 
   if (!user || user.role !== 'manager') {
     return;

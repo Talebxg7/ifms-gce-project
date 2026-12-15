@@ -3,8 +3,8 @@ import { getPendingOrdersCount } from '@/lib/db';
 import Sidebar from '@/components/Sidebar';
 import AutoRefresh from '@/components/AutoRefresh';
 
-export default function ManagerLayout({ children }) {
-  const user = requireRole('manager');
+export default async function ManagerLayout({ children }) {
+  const user = await requireRole('manager');
   const pendingCount = getPendingOrdersCount();
 
   return (

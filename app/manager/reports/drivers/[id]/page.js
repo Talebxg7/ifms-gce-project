@@ -34,8 +34,9 @@ function formatTotalMinutes(totalMinutes) {
   return `${hours} h ${remainingMinutes} min`;
 }
 
-export default function DriverReportPage({ params }) {
-  const reportData = getDriverReportData(Number(params.id));
+export default async function DriverReportPage({ params }) {
+  const {id} = await params;
+  const reportData =getDriverReportData(Number(id));
 
   if (!reportData) {
     return (

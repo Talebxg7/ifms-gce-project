@@ -31,8 +31,9 @@ function formatTripDuration(startedAt, endedAt) {
   return `${hours} h ${remainingMinutes} min`;
 }
 
-export default function SingleTripReportPage({ params }) {
-  const trip = getTripById(Number(params.id));
+export default async function SingleTripReportPage({ params }) {
+  const {id} = await params;
+  const trip = getTripById(Number(id));
 
   if (!trip) {
     return (

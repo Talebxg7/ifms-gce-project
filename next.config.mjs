@@ -1,7 +1,6 @@
 const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ['better-sqlite3'],
-  },
+  reactStrictMode: false,
+  serverExternalPackages: ['better-sqlite3'],
 };
 
 export default nextConfig;

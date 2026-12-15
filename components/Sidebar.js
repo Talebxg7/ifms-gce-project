@@ -1,5 +1,5 @@
 'use client';
-
+import { UserButton } from '@clerk/nextjs';
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   ClipboardList,
   Truck,
-  LogOut,
   PanelLeftClose,
   PanelLeftOpen,
   Car,
@@ -15,7 +14,6 @@ import {
   History,
   BarChart3
 } from 'lucide-react';
-import { logoutAction } from '@/app/actions';
 
 export default function Sidebar({ user , pendingCount = 0 }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -88,21 +86,15 @@ export default function Sidebar({ user , pendingCount = 0 }) {
         </nav>
       </div>
 
-      <div className="border-t border-white/10 pt-4">
+        <div className="flex items-center gap-3 border-t border-white/10 pt-4">
+        <UserButton />
         {!collapsed && (
-          <div className="mb-3 px-2">
-            <p className="font-semibold capitalize">{user.username}</p>
-            <p className="text-xs capitalize text-blue-200">{user.role}</p>
-          </div>
-        )}
-
-        <form action={logoutAction}>
-          <button className="flex w-full items-center gap-3 rounded-lg p-3 text-sm text-red-300 hover:bg-red-600/20">
-            <LogOut size={20} />
-            {!collapsed && <span>Log Out</span>}
-          </button>
-        </form>
-      </div>
-    </aside>
+        <div>
+          <p className="text-sm font-semibold capitalize">{user.username}</p>
+          <p className="text-xs capitalize text-blue-200">{user.role}</p>
+        </div>
+      )}
+        </div>
+      </aside>
   );
 }

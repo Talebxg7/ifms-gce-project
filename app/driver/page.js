@@ -15,8 +15,8 @@ const STATUS_STYLES = {
   completed: 'bg-blue-600 text-white',
 };
 
-export default function DriverPage() {
-  const user = requireRole('driver');
+export default async function DriverPage() {
+  const user = await requireRole('driver');
   const vehicle = getVehicleByDriverId(user.driver_id);
   const orders = getOrdersByDriverId(user.driver_id);
   const availableVehicles = getAvailableVehicles();
