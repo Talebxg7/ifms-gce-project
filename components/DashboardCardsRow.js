@@ -94,22 +94,30 @@ export default function DashboardCardsRow({
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5">
-                <form
-                  action={setOrderStatusAction.bind(null, order.id, 'approved')}
-                >
-                  <button className="rounded-md border border-green-500/60 bg-green-600/20 px-2.5 py-1 text-xs font-semibold text-green-300 hover:bg-green-600 hover:text-white">
-                    Approve
-                  </button>
-                </form>
+                <div className="flex shrink-0 items-center gap-1.5">
+                {order.status === 'pending' ? (
+                  <>
+                    <form
+                      action={setOrderStatusAction.bind(null, order.id, 'approved')}
+                    >
+                      <button className="rounded-md border border-green-500/60 bg-green-600/20 px-2.5 py-1 text-xs font-semibold text-green-300 hover:bg-green-600 hover:text-white">
+                        Approve
+                      </button>
+                    </form>
 
-                <form
-                  action={setOrderStatusAction.bind(null, order.id, 'rejected')}
-                >
-                  <button className="rounded-md border border-red-500/60 bg-red-600/20 px-2.5 py-1 text-xs font-semibold text-red-300 hover:bg-red-600 hover:text-white">
-                    Reject
-                  </button>
-                </form>
+                    <form
+                      action={setOrderStatusAction.bind(null, order.id, 'rejected')}
+                    >
+                      <button className="rounded-md border border-red-500/60 bg-red-600/20 px-2.5 py-1 text-xs font-semibold text-red-300 hover:bg-red-600 hover:text-white">
+                        Reject
+                      </button>
+                    </form>
+                  </>
+                ) : (
+                  <span className="rounded-md border border-purple-400/50 bg-purple-500/20 px-2.5 py-1 text-xs font-semibold text-purple-200">
+                    Waiting to Start
+                  </span>
+                )}
               </div>
             </div>
           ))}

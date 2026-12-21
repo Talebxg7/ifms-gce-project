@@ -1,3 +1,4 @@
+import { requirePermission } from '@/lib/auth';
 import {
   getActiveTripVehicles,
   getPendingOrders,
@@ -10,7 +11,8 @@ import ManagerMapSection from '@/components/ManagerMapSection';
 import DashboardCardsRow from '@/components/DashboardCardsRow';
 import LatestTripsTable from '@/components/LatestTripsTable';
 
-export default function HomePage() {
+export default async function HomePage() {
+  await requirePermission('dashboard');
   const vehicles = getActiveTripVehicles();
   const pendingOrders = getPendingOrders(5);
   const activeAlerts = getActiveAlerts(5);
@@ -20,7 +22,7 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-end">
-        <LiveSimulationToggle />
+        <LiveSimulationToggle hasActiveVehicles={vehicles.length > 0} />
       </div>
 
       <ManagerMapSection

@@ -1,3 +1,4 @@
+import { requirePermission } from '@/lib/auth';
 import {
   getTopDestinations,
   getDriversWithStats,
@@ -8,7 +9,8 @@ import ReportsClient from '@/components/ReportsClient';
 
 export const dynamic = 'force-dynamic';
 
-export default function ReportsPage() {
+export default async function ReportsPage() {
+  await requirePermission('reports');
   const destinations = getTopDestinations();
   const drivers = getDriversWithStats();
   const vehicles = getVehiclesWithStats();

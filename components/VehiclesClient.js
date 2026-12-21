@@ -1,8 +1,8 @@
 'use client';
-
+import FormError from './FormError';
+import DetailsCard from './DetailsCard';
 import { useState } from 'react';
 import { AlertTriangle, Plus } from 'lucide-react';
-import DetailsCard from './DetailsCard';
 import { createVehicleAction } from '@/app/actions';
 
 const STATUS_BADGES = {
@@ -25,6 +25,7 @@ export default function VehiclesClient({ vehicles }) {
   const [showAddModal, setShowAddModal] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [formError, setFormError] = useState('')
 
   const filterChips = [
     { key: 'all', label: 'All' },
@@ -173,7 +174,12 @@ export default function VehiclesClient({ vehicles }) {
 >
   <form
     action={async (formData) => {
-      await createVehicleAction(formData);
+      const result = await createVehicleAction(formData);
+       if (result?.error) {
+        setFormError(result.error);
+        return;
+      }
+      setFormError('');
       setShowAddModal(false);
     }}
     className="space-y-3 text-sm"
@@ -215,7 +221,7 @@ export default function VehiclesClient({ vehicles }) {
         className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2 text-white outline-none ring-1 ring-white/20 focus:ring-gce"
       />
     </div>
-
+    <FormError message={formError} />
     <button
       type="submit"
       className="mt-2 w-full rounded-lg bg-gce py-2 font-semibold text-white hover:opacity-90"

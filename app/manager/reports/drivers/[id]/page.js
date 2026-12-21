@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { requirePermission } from '@/lib/auth';
 import { getDriverReportData } from '@/lib/db';
 import PrintReportButton from '@/components/PrintReportButton';
 
@@ -35,6 +36,7 @@ function formatTotalMinutes(totalMinutes) {
 }
 
 export default async function DriverReportPage({ params }) {
+  await requirePermission('reports');
   const {id} = await params;
   const reportData =getDriverReportData(Number(id));
 

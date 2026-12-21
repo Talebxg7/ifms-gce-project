@@ -1,14 +1,17 @@
+import { requirePermission } from '@/lib/auth';
 import { getOrders } from '@/lib/db';
 import { setOrderStatusAction } from '@/app/actions';
 
 const STATUS_STYLES = {
   pending: 'bg-yellow-500 text-black',
   approved: 'bg-green-600 text-white',
+  in_progress: 'bg-purple-600 text-white',
   rejected: 'bg-red-600 text-white',
   completed: 'bg-blue-600 text-white',
 };
 
-export default function OrdersPage() {
+export default async function OrdersPage() {
+  await requirePermission('orders');
   const orders = getOrders();
 
   return (

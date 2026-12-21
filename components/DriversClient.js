@@ -1,8 +1,9 @@
 'use client';
 
+import FormError from '@/components/FormError';
+import DetailsCard from '@/components/DetailsCard';
 import { useState } from 'react';
 import { Phone, Car, Route, Gauge, Plus } from 'lucide-react';
-import DetailsCard from '@/components/DetailsCard';
 import { createDriverAction } from '@/app/actions';
 
 const STATUS_BADGES = {
@@ -24,6 +25,7 @@ export default function DriversClient({ drivers }) {
   const [searchText, setSearchText] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedDriver, setSelectedDriver] = useState(null);
+  const [formError, setFormError] = useState('');
 
   const filterChips = [
     { key: 'all', label: 'All' },
@@ -238,8 +240,13 @@ export default function DriversClient({ drivers }) {
 >
   <form
     action={async (formData) => {
-      await createDriverAction(formData);
-      setShowAddModal(false);
+      const result = await createDriverAction(formData);
+      if (result?.error) {
+        setFormError(result.error);
+        return;
+      }
+        setFormError('');
+        setShowAddModal(false);
     }}
     className="space-y-3 text-sm"
   >
@@ -285,6 +292,7 @@ export default function DriversClient({ drivers }) {
       </div>
     </div>
 
+    <FormError message={formError} />
     <button
       type="submit"
       className="mt-2 w-full rounded-lg bg-gce py-2 font-semibold text-white hover:opacity-90"
@@ -292,7 +300,7 @@ export default function DriversClient({ drivers }) {
       Save Driver
     </button>
   </form>
-</DetailsCard>
+  </DetailsCard>
     </div>
   );
 }

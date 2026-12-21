@@ -1,7 +1,9 @@
+import { requirePermission } from '@/lib/auth';
 import { getVehiclesWithStats } from '@/lib/db';
 import VehiclesClient from '@/components/VehiclesClient';
 
-export default function VehiclesPage() {
+export default async function VehiclesPage() {
+  await requirePermission('vehicles');
   const vehicles = getVehiclesWithStats();
 
   return (

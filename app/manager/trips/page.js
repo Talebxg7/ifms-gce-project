@@ -1,7 +1,9 @@
+import { requirePermission } from '@/lib/auth';
 import { getCompletedTrips, getAllDrivers, getVehicles } from '@/lib/db';
 import TripHistoryClient from '@/components/TripHistoryClient';
 
-export default function TripHistoryPage() {
+export default async function TripHistoryPage() {
+  await requirePermission('trips');
   const trips = getCompletedTrips();
   const drivers = getAllDrivers();
   const vehicles = getVehicles();

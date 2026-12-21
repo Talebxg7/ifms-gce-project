@@ -4,13 +4,12 @@ import {
   getOrdersByDriverId,
   getAvailableVehicles,
 } from '@/lib/db';
-import { createTripRequestAction, completeOrderAction } from '@/app/actions';
-import AutoRefresh from '@/components/AutoRefresh';
-import Sidebar from '@/components/Sidebar';
+import { createTripRequestAction, startOrderAction, completeOrderAction } from '@/app/actions';
 
 const STATUS_STYLES = {
   pending: 'bg-yellow-500 text-black',
   approved: 'bg-green-600 text-white',
+  in_progress: 'bg-purple-600 text-white',
   rejected: 'bg-red-600 text-white',
   completed: 'bg-blue-600 text-white',
 };
@@ -20,17 +19,16 @@ export default async function DriverPage() {
   const vehicle = getVehicleByDriverId(user.driver_id);
   const orders = getOrdersByDriverId(user.driver_id);
   const availableVehicles = getAvailableVehicles();
-  const activeTrip = orders.find((order) => order.status === 'approved' || order.status === 'pending'
+  const activeTrip = orders.find((order) =>
+
+    order.status === 'in_progress' ||
+    order.status === 'approved' ||
+    order.status === 'pending'
 
   );
 
   return (
-    <div className="flex min-h-screen bg-gce-dark text-white">
-      <Sidebar user={user} />
-
-      <main className="flex-1 p-8">
-        <AutoRefresh />
-
+      <div>
         <div>
           <h1 className="text-3xl font-bold capitalize">
             Welcome Back, {user.username}
@@ -60,12 +58,17 @@ export default async function DriverPage() {
 
           {activeTrip ? (
             <div className="mt-3 rounded border border-yellow-500/40 bg-yellow-500/10 p-4 text-sm text-yellow-200">
-              {activeTrip.status === 'approved' ? (
+                {activeTrip.status === 'in_progress' ? (
                 <>
                   You are currently on an active trip to{' '}
                   <strong>{activeTrip.destination}</strong>. Please click{' '}
-                  <strong>Mark as Completed</strong> below before requesting a
-                  new trip.
+                  <strong>Mark as Completed</strong> below when you arrive.
+                </>
+              ) : activeTrip.status === 'approved' ? (
+                <>
+                  Your trip to <strong>{activeTrip.destination}</strong> is
+                  approved! Click <strong>Start Trip</strong> below when you are
+                  ready to depart.
                 </>
               ) : (
                 <>
@@ -145,13 +148,23 @@ export default async function DriverPage() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`rounded px-2 py-1 text-sm ${STATUS_STYLES[order.status]}`}
-                  >
-                    {order.status}
-                  </span>
+                  {order.status !== 'in_progress' && (
+                    <span
+                      className={`rounded px-2 py-1 text-sm capitalize ${STATUS_STYLES[order.status]}`}
+                    >
+                      {order.status}
+                    </span>
+                  )}
 
                   {order.status === 'approved' && (
+                    <form action={startOrderAction.bind(null, order.id)}>
+                      <button className="rounded bg-emerald-600 px-3 py-1 text-sm font-semibold hover:bg-emerald-700">
+                        Start Trip
+                      </button>
+                    </form>
+                  )}
+
+                  {order.status === 'in_progress' && (
                     <form action={completeOrderAction.bind(null, order.id)}>
                       <button className="rounded bg-blue-600 px-3 py-1 text-sm font-semibold hover:bg-blue-700">
                         Mark as Completed
@@ -163,7 +176,7 @@ export default async function DriverPage() {
             ))}
           </ul>
         </section>
-      </main>
-    </div>
+        </div>
+
   );
 }

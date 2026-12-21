@@ -1,7 +1,9 @@
+import { requirePermission } from '@/lib/auth';
 import { getDriversWithStats } from '@/lib/db';
 import DriversClient from '@/components/DriversClient';
 
-export default function DriversPage() {
+export default async function DriversPage() {
+  await requirePermission('drivers');
   const drivers = getDriversWithStats();
 
   return (

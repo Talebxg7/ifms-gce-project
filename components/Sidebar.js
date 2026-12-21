@@ -12,29 +12,40 @@ import {
   Car,
   Users,
   History,
-  BarChart3
+  BarChart3,
+  Shield,
 } from 'lucide-react';
 
 export default function Sidebar({ user , pendingCount = 0 }) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
 
-  const links =
-    user.role === 'manager'
-      ? [
-          { href: '/manager', label: 'Dashboard', icon: LayoutDashboard },
-          { href: '/manager/vehicles', label :'Vehicles', icon: Car},
-          { href: '/manager/drivers', label : 'Drivers', icon : Users},
-          {
-            href: '/manager/orders',
-            label: 'Movement Orders',
-            icon: ClipboardList,
-            badge: pendingCount,
-           },
-           { href: '/manager/trips', label: ' Trip History', icon: History},
-           { href: '/manager/reports', label: 'Insights & Reports', icon: BarChart3 },
+    const links =
+    user.role === 'admin'
+      ? [{ href: '/admin', label: 'Admin Control', icon: Shield }]
+      : user.role === 'manager'
+        ? [
+            { href: '/manager', label: 'Dashboard', icon: LayoutDashboard, permission: 'dashboard' },
+            { href: '/manager/vehicles', label: 'Vehicles', icon: Car, permission: 'vehicles' },
+            { href: '/manager/drivers', label: 'Drivers', icon: Users, permission: 'drivers' },
+            {
+              href: '/manager/orders',
+              label: 'Movement Orders',
+              icon: ClipboardList,
+              badge: pendingCount,
+              permission: 'orders',
+            },
+            { href: '/manager/trips', label: 'Trip History', icon: History, permission: 'trips' },
+            { href: '/manager/reports', label: 'Insights & Reports', icon: BarChart3, permission: 'reports' },
+          ].filter(
+            (linkItem) =>
+              Array.isArray(user.permissions) &&
+              user.permissions.includes(linkItem.permission)
+          )
+        : [{ href: '/driver', label: 'My Portal', icon: Truck },
+         { href: '/driver/my-trips', label: 'My Trips', icon: History },
+         { href:'/driver/my-stats', label : 'My Stats', icon : BarChart3},
         ]
-      : [{ href: '/driver', label: 'My Portal', icon: Truck }];
 
   return (
     <aside

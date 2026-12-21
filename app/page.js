@@ -8,6 +8,10 @@ export default async function RootPage() {
     redirect('/sign-in');
   }
 
+  if (user.role === 'admin') {
+    redirect('/admin');
+  }
+
   if (user.role === 'manager') {
     redirect('/manager');
   }
