@@ -9,42 +9,12 @@ import {
   ShieldCheck,
   AlertTriangle,
 } from 'lucide-react';
-
-function parseUtcDate(dateText) {
-  if (!dateText) {
-    return null;
-  }
-  return new Date(dateText.replace(' ', 'T') + 'Z');
-}
-
-function getTripMinutes(startedAt, endedAt) {
-  const startDate = parseUtcDate(startedAt);
-  const endDate = parseUtcDate(endedAt);
-  if (!startDate || !endDate) {
-    return 0;
-  }
-  return Math.max(1, Math.round((endDate.getTime() - startDate.getTime()) / 60000));
-}
-
-function formatTotalMinutes(totalMinutes) {
-  if (totalMinutes < 60) {
-    return `${totalMinutes} min`;
-  }
-  const hours = Math.floor(totalMinutes / 60);
-  const remainingMinutes = totalMinutes % 60;
-  return `${hours} h ${remainingMinutes} min`;
-}
-
-function formatShortDate(dateText) {
-  const parsedDate = parseUtcDate(dateText);
-  if (!parsedDate) {
-    return '';
-  }
-  return parsedDate.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  });
-}
+import {
+  parseUtcDate,
+  getTripMinutes,
+  formatMinutes,
+  formatShortDate,
+} from '@/lib/dateFormat';
 
 function calculateSafetyScore(alertCount, idleEventCount) {
   const alertPenalty = alertCount * 10;
@@ -230,7 +200,7 @@ export default function DriverStatsClient({
             </div>
           </div>
           <p className="mt-3 text-3xl font-bold">
-            {formatTotalMinutes(totalMinutes)}
+            {formatMinutes(totalMinutes)}
           </p>
         </div>
       </section>

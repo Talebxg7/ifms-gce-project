@@ -12,58 +12,14 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import DetailsCard from './DetailsCard';
-
-function parseUtcDate(dateText) {
-  if (!dateText) {
-    return null;
-  }
-  return new Date(dateText.replace(' ', 'T') + 'Z');
-}
-
-function getTripMinutes(startedAt, endedAt) {
-  const startDate = parseUtcDate(startedAt);
-  const endDate = parseUtcDate(endedAt);
-  if (!startDate || !endDate) {
-    return 0;
-  }
-  return Math.max(1, Math.round((endDate.getTime() - startDate.getTime()) / 60000));
-}
-
-function formatMinutes(totalMinutes) {
-  if (totalMinutes < 60) {
-    return `${totalMinutes} min`;
-  }
-  const hours = Math.floor(totalMinutes / 60);
-  const remainingMinutes = totalMinutes % 60;
-  return `${hours} h ${remainingMinutes} min`;
-}
-
-function formatTimeOnly(dateText) {
-  const parsedDate = parseUtcDate(dateText);
-  if (!parsedDate) {
-    return '-';
-  }
-  return parsedDate.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-}
-
-function formatFullDateTime(dateText) {
-  const parsedDate = parseUtcDate(dateText);
-  if (!parsedDate) {
-    return '-';
-  }
-  return parsedDate.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-}
+import FilterChips from './ui/FilterChips';
+import {
+  parseUtcDate,
+  getTripMinutes,
+  formatMinutes,
+  formatTimeOnly,
+  formatFullDateTime,
+ } from '@/lib/dateFormat';
 
 function getDayGroupLabel(dateText) {
   const parsedDate = parseUtcDate(dateText);
@@ -251,26 +207,15 @@ export default function DriverTripsClient({ driverName, trips }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Trip history</h2>
 
-          <div className="flex items-center gap-2">
-            {[
-              { id: 'all', label: 'All' },
-              { id: 'week', label: 'This week' },
-              { id: 'earlier', label: 'Earlier' },
-            ].map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setPeriodFilter(chip.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                  periodFilter === chip.id
-                    ? 'bg-gce text-white'
-                    : 'bg-white/10 text-blue-200 hover:bg-white/15'
-                }`}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
+          <FilterChips
+            options={[
+              { key: 'all', label: 'All' },
+              { key: 'week', label: 'This week' },
+              { key: 'earlier', label: 'Earlier' },
+            ]}
+             selectedKey={periodFilter}
+             onSelect={setPeriodFilter}
+          />
         </div>
 
         {groupedTrips.length === 0 ? (

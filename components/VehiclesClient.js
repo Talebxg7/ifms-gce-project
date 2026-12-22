@@ -4,12 +4,8 @@ import DetailsCard from './DetailsCard';
 import { useState } from 'react';
 import { AlertTriangle, Plus } from 'lucide-react';
 import { createVehicleAction } from '@/app/actions';
-
-const STATUS_BADGES = {
-  moving: 'bg-green-500/20 text-green-300',
-  idle: 'bg-yellow-500/20 text-yellow-300',
-  alert: 'bg-red-500/20 text-red-300',
-};
+import StatusBadge from '@/components/ui/StatusBadge';
+import FilterChips from '@/components/ui/FilterChips';
 
 function getFuelBarColor(fuelPercent) {
   if (fuelPercent >= 50) {
@@ -68,26 +64,11 @@ export default function VehiclesClient({ vehicles }) {
             Add Vehicle
           </button>
 
-          <div className="flex flex-wrap gap-2">
-            {filterChips.map((chip) => {
-              const isSelected = statusFilter === chip.key;
-
-              return (
-                <button
-                  key={chip.key}
-                  type="button"
-                  onClick={() => setStatusFilter(chip.key)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                    isSelected
-                      ? 'bg-gce text-white'
-                      : 'bg-white/10 text-blue-100 hover:bg-white/20'
-                  }`}
-                >
-                  {chip.label}
-                </button>
-              );
-            })}
-          </div>
+          <FilterChips
+            options={filterChips}
+            selectedKey={statusFilter}
+            onSelect={setStatusFilter}
+          />
         </div>
       </div>
 
@@ -147,11 +128,7 @@ export default function VehiclesClient({ vehicles }) {
                     )}
                   </td>
                   <td className="py-3">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize ${STATUS_BADGES[vehicle.status]}`}
-                    >
-                      {vehicle.status}
-                    </span>
+                    <StatusBadge status={vehicle.status} />
                   </td>
                 </tr>
               ))}

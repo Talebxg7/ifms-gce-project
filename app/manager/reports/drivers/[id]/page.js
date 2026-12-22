@@ -2,38 +2,7 @@ import Link from 'next/link';
 import { requirePermission } from '@/lib/auth';
 import { getDriverReportData } from '@/lib/db/drivers';
 import PrintReportButton from '@/components/PrintReportButton';
-
-function formatDateTime(dateText) {
-  if (!dateText) {
-    return '-';
-  }
-  const parsedDate = new Date(dateText.replace(' ', 'T') + 'Z');
-  return parsedDate.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-}
-
-function getTripMinutes(startedAt, endedAt) {
-  if (!startedAt || !endedAt) {
-    return 0;
-  }
-  const startTime = new Date(startedAt.replace(' ', 'T') + 'Z').getTime();
-  const endTime = new Date(endedAt.replace(' ', 'T') + 'Z').getTime();
-  return Math.max(1, Math.round((endTime - startTime) / 60000));
-}
-
-function formatTotalMinutes(totalMinutes) {
-  if (totalMinutes < 60) {
-    return `${totalMinutes} min`;
-  }
-  const hours = Math.floor(totalMinutes / 60);
-  const remainingMinutes = totalMinutes % 60;
-  return `${hours} h ${remainingMinutes} min`;
-}
+import { formatDateTime, getTripMinutes, formatMinutes } from '@/lib/dateFormat';
 
 export default async function DriverReportPage({ params }) {
   await requirePermission('reports');
@@ -104,7 +73,7 @@ export default async function DriverReportPage({ params }) {
         <div className="rounded-xl border border-white/10 bg-white/10 p-4">
           <p className="text-xs text-blue-200">Total Trip Time</p>
           <p className="mt-1 text-2xl font-bold">
-            {formatTotalMinutes(totalDrivingMinutes)}
+            {formatMinutes(totalDrivingMinutes)}
           </p>
         </div>
 
@@ -208,7 +177,7 @@ export default async function DriverReportPage({ params }) {
                     </td>
                     <td className="py-2.5 pr-3">{trip.distance_km} km</td>
                     <td className="py-2.5 text-blue-200">
-                      {formatTotalMinutes(
+                      {formatMinutes(
                         getTripMinutes(trip.started_at, trip.ended_at)
                       )}
                     </td>

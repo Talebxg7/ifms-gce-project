@@ -2,35 +2,7 @@ import Link from 'next/link';
 import { requirePermission } from '@/lib/auth';
 import { getTripById } from '@/lib/db/trips';
 import PrintReportButton from '@/components/PrintReportButton';
-
-function formatTripDate(dateText) {
-  if (!dateText) {
-    return '-';
-  }
-  const parsedDate = new Date(dateText.replace(' ', 'T') + 'Z');
-  return parsedDate.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-}
-
-function formatTripDuration(startedAt, endedAt) {
-  if (!startedAt || !endedAt) {
-    return '-';
-  }
-  const startTime = new Date(startedAt.replace(' ', 'T') + 'Z').getTime();
-  const endTime = new Date(endedAt.replace(' ', 'T') + 'Z').getTime();
-  const totalMinutes = Math.max(1, Math.round((endTime - startTime) / 60000));
-  if (totalMinutes < 60) {
-    return `${totalMinutes} min`;
-  }
-  const hours = Math.floor(totalMinutes / 60);
-  const remainingMinutes = totalMinutes % 60;
-  return `${hours} h ${remainingMinutes} min`;
-}
+import { formatDateTime, formatDuration } from '@/lib/dateFormat';
 
 export default async function SingleTripReportPage({ params }) {
   await requirePermission('reports');
@@ -80,7 +52,7 @@ export default async function SingleTripReportPage({ params }) {
         <div className="rounded-xl border border-white/10 bg-white/10 p-4">
           <p className="text-xs text-blue-200">Duration</p>
           <p className="mt-1 text-2xl font-bold">
-            {formatTripDuration(trip.started_at, trip.ended_at)}
+            {formatDuration(trip.started_at, trip.ended_at)}
           </p>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/10 p-4">
@@ -111,11 +83,11 @@ export default async function SingleTripReportPage({ params }) {
             </p>
             <p>
               <span className="text-blue-200">Started:</span>{' '}
-              {formatTripDate(trip.started_at)}
+              {formatDuration(trip.started_at)}
             </p>
             <p>
               <span className="text-blue-200">Completed:</span>{' '}
-              {formatTripDate(trip.ended_at)}
+              {formatDuration(trip.ended_at)}
             </p>
           </div>
         </section>

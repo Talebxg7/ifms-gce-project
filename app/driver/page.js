@@ -2,14 +2,7 @@ import { requireRole } from '@/lib/auth';
 import { getVehicleByDriverId, getAvailableVehicles } from '@/lib/db/vehicles';
 import { getOrdersByDriverId } from '@/lib/db/orders';
 import { createTripRequestAction, startOrderAction, completeOrderAction } from '@/app/actions';
-
-const STATUS_STYLES = {
-  pending: 'bg-yellow-500 text-black',
-  approved: 'bg-green-600 text-white',
-  in_progress: 'bg-purple-600 text-white',
-  rejected: 'bg-red-600 text-white',
-  completed: 'bg-blue-600 text-white',
-};
+import StatusBadge from '@/components/ui/StatusBadge';
 
 export default async function DriverPage() {
   const user = await requireRole('driver');
@@ -145,13 +138,7 @@ export default async function DriverPage() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {order.status !== 'in_progress' && (
-                    <span
-                      className={`rounded px-2 py-1 text-sm capitalize ${STATUS_STYLES[order.status]}`}
-                    >
-                      {order.status}
-                    </span>
-                  )}
+                  <StatusBadge status={order.status} size="md" />
 
                   {order.status === 'approved' && (
                     <form action={startOrderAction.bind(null, order.id)}>

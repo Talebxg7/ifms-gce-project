@@ -1,14 +1,7 @@
 import { requirePermission } from '@/lib/auth';
 import { getOrders } from '@/lib/db/orders';
 import { setOrderStatusAction } from '@/app/actions';
-
-const STATUS_STYLES = {
-  pending: 'bg-yellow-500 text-black',
-  approved: 'bg-green-600 text-white',
-  in_progress: 'bg-purple-600 text-white',
-  rejected: 'bg-red-600 text-white',
-  completed: 'bg-blue-600 text-white',
-};
+import StatusBadge from '@/components/ui/StatusBadge';
 
 export default async function OrdersPage() {
   await requirePermission('orders');
@@ -41,11 +34,7 @@ export default async function OrdersPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span
-                className={`rounded px-2 py-1 text-sm ${STATUS_STYLES[order.status]}`}
-              >
-                {order.status}
-              </span>
+              <StatusBadge status={order.status} size="md" />
 
               {order.status === 'pending' && (
                 <>
