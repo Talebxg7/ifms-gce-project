@@ -1,6 +1,7 @@
 import { clerkClient } from '@clerk/nextjs/server';
 import { requireRole } from '@/lib/auth';
-import { ALL_MANAGER_PERMISSIONS, getAllManagers, getAccessRoles, deleteManager } from '@/lib/db';
+import { ALL_MANAGER_PERMISSIONS } from '@/lib/db/connection';
+import { getAllManagers, getAccessRoles, deleteManager } from '@/lib/db/users';
 import Sidebar from '@/components/Sidebar';
 import AdminClient from '@/components/AdminClient';
 

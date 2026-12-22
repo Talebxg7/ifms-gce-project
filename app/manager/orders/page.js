@@ -1,5 +1,5 @@
 import { requirePermission } from '@/lib/auth';
-import { getOrders } from '@/lib/db';
+import { getOrders } from '@/lib/db/orders';
 import { setOrderStatusAction } from '@/app/actions';
 
 const STATUS_STYLES = {

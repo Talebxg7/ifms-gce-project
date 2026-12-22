@@ -1,5 +1,5 @@
 import { requireRole } from '@/lib/auth';
-import { getPendingOrdersCount } from '@/lib/db';
+import { getPendingOrdersCount } from '@/lib/db/orders';
 import Sidebar from '@/components/Sidebar';
 import AutoRefresh from '@/components/AutoRefresh';
 

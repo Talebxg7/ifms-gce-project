@@ -1,5 +1,5 @@
 import { requirePermission } from '@/lib/auth';
-import { getVehiclesWithStats } from '@/lib/db';
+import { getVehiclesWithStats } from '@/lib/db/vehicles';
 import VehiclesClient from '@/components/VehiclesClient';
 
 export default async function VehiclesPage() {

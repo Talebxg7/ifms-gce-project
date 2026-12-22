@@ -1,18 +1,23 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { clerkClient } from '@clerk/nextjs/server';
+import { ALL_MANAGER_PERMISSIONS } from '@/lib/db/connection';
 import {
-  ALL_MANAGER_PERMISSIONS,
   createOrder,
   updateOrderStatus,
-  moveActiveVehicles,
   startOrder,
   completeOrder,
-  acknowledgeAlert,
   hasActiveTrip,
-  createDriver,
+} from '@/lib/db/orders';
+import {
+  moveActiveVehicles,
   createVehicle,
   isVehicleAvailable,
+  plateExists,
+} from '@/lib/db/vehicles';
+import { createDriver } from '@/lib/db/drivers';
+import { acknowledgeAlert } from '@/lib/db/alerts';
+import {
   createManager,
   createAccessRole,
   accessRoleExists,
@@ -20,8 +25,7 @@ import {
   updateManagerAccessRole,
   getManagerById,
   deleteManager,
-  plateExists
-} from '@/lib/db';
+} from '@/lib/db/users';
 import { getCurrentUser, hasPermission } from '@/lib/auth';
 
 export async function setOrderStatusAction(orderId, status) {

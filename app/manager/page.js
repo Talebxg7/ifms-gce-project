@@ -1,11 +1,8 @@
 import { requirePermission } from '@/lib/auth';
-import {
-  getActiveTripVehicles,
-  getPendingOrders,
-  getActiveAlerts,
-  getRecentActivity,
-  getCompletedTrips,
-} from '@/lib/db';
+import { getActiveTripVehicles } from '@/lib/db/vehicles';
+import { getPendingOrders } from '@/lib/db/orders';
+import { getActiveAlerts, getRecentActivity } from '@/lib/db/alerts';
+import { getCompletedTrips } from '@/lib/db/trips';
 import LiveSimulationToggle from '@/components/LiveSimulationToggle';
 import ManagerMapSection from '@/components/ManagerMapSection';
 import DashboardCardsRow from '@/components/DashboardCardsRow';

@@ -1,5 +1,5 @@
 import { requireRole } from '@/lib/auth';
-import { getDriverReportData } from '@/lib/db';
+import { getDriverReportData } from '@/lib/db/drivers';
 import DriverStatsClient from '@/components/DriverStatsClient';
 
 export default async function DriverStatsPage() {

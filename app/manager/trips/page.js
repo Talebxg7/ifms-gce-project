@@ -1,5 +1,7 @@
 import { requirePermission } from '@/lib/auth';
-import { getCompletedTrips, getAllDrivers, getVehicles } from '@/lib/db';
+import { getCompletedTrips } from '@/lib/db/trips';
+import { getAllDrivers } from '@/lib/db/drivers';
+import { getVehicles } from '@/lib/db/vehicles';
 import TripHistoryClient from '@/components/TripHistoryClient';
 
 export default async function TripHistoryPage() {

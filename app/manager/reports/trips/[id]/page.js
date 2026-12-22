@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { requirePermission } from '@/lib/auth';
-import { getTripById } from '@/lib/db';
+import { getTripById } from '@/lib/db/trips';
 import PrintReportButton from '@/components/PrintReportButton';
 
 function formatTripDate(dateText) {

@@ -1,9 +1,6 @@
 import { requireRole } from '@/lib/auth';
-import {
-  getVehicleByDriverId,
-  getOrdersByDriverId,
-  getAvailableVehicles,
-} from '@/lib/db';
+import { getVehicleByDriverId, getAvailableVehicles } from '@/lib/db/vehicles';
+import { getOrdersByDriverId } from '@/lib/db/orders';
 import { createTripRequestAction, startOrderAction, completeOrderAction } from '@/app/actions';
 
 const STATUS_STYLES = {

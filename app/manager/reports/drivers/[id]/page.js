@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { requirePermission } from '@/lib/auth';
-import { getDriverReportData } from '@/lib/db';
+import { getDriverReportData } from '@/lib/db/drivers';
 import PrintReportButton from '@/components/PrintReportButton';
 
 function formatDateTime(dateText) {
