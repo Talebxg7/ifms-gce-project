@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Circle, useMap , Polyline } from 'react-leaflet';
+import { AMMAN_GEOFENCE } from '@/lib/geofence';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -93,6 +94,38 @@ export default function FleetMap({
       />
 
       <MapController vehicle={selectedVehicle} flyTrigger={flyTrigger} />
+
+        <Circle
+        center={[AMMAN_GEOFENCE.lat, AMMAN_GEOFENCE.lng]}
+        radius={AMMAN_GEOFENCE.radiusKm * 1000}
+        pathOptions={{
+          color: '#7c3aed',
+          fillColor: '#7c3aed',
+          fillOpacity: 0.06,
+          dashArray: '8 6',
+          weight: 2,
+        }}
+      />
+
+      {vehicles.map((vehicle) => {
+        if (!vehicle.routePoints || vehicle.routePoints.length < 2) {
+          return null;
+        }
+        const isHighlighted =
+          vehicle.id === selectedVehicleId || vehicle.id === hoveredVehicleId;
+
+        return (
+          <Polyline
+            key={`trail-${vehicle.id}`}
+            positions={vehicle.routePoints}
+            pathOptions={{
+              color: isHighlighted ? '#a855f7' : '#7c3aed',
+              weight: isHighlighted ? 5 : 3,
+              opacity: isHighlighted ? 0.95 : 0.7,
+            }}
+          />
+        );
+      })}
 
       {vehicles.map((vehicle) => {
         const isHighlighted =
