@@ -12,7 +12,7 @@ A full-stack fleet management web application inspired by **GCE Jordan's Integra
   - `GET /api/trips` (optional `?driverId=...&limit=...`)
   - `GET /api/orders` (optional `?status=...`) & `POST /api/orders` (create trip requests with conflict checks)
   - `DELETE /api/orders/[id]` (cancel pending orders & release locked vehicles)
-  - `GET /api/openapi` (OpenAPI 3.0.3 JSON spec — import directly into **Postman** or explore interactively at **`/api-docs`**)
+  - `GET /api/openapi` (OpenAPI 3.0.3 JSON spec - import directly into **Postman** or explore interactively at **`/api-docs`**)
 - **Driver Portal, My Trips & My Stats (`/driver`, `/driver/my-trips`, `/driver/my-stats`):**
   - **Full Trip Lifecycle:** `pending` → `approved` (*Waiting to Start*, vehicle stays Idle) → **Start Trip** (`in_progress`, live on map) → **Mark as Completed** (`completed`, accurate trip duration).
   - **My Trips:** Card-based trip history grouped by day with vertical `From → To` route line, search, `Last 30 days` filter, period chips, and trip details modal.
