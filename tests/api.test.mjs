@@ -32,6 +32,7 @@ describe('IFMS REST API Endpoints (Live Integration Tests)', () => {
     assert.ok(spec.paths['/api/vehicles']);
     assert.ok(spec.paths['/api/vehicles/{id}/telemetry']);
     assert.ok(spec.paths['/api/trips']);
+    assert.ok(spec.paths['/api/trips/{id}/trail']);
     assert.ok(spec.paths['/api/orders']);
     assert.ok(spec.paths['/api/orders/{id}']);
   });
@@ -133,6 +134,18 @@ describe('IFMS REST API Endpoints (Live Integration Tests)', () => {
     const payload = await response.json();
     assert.ok(Array.isArray(payload.trips));
     assert.ok(payload.trips.length <= 2);
+  });
+
+  it('GET /api/trips/999999/trail returns 404 for unknown trip', async (testContext) => {
+    if (!serverIsReachable) {
+      testContext.skip('Local dev server is not running on http://localhost:3000');
+      return;
+    }
+
+    const response = await fetch(`${BASE_URL}/api/trips/999999/trail`, {
+      headers: { 'x-api-key': API_KEY },
+    });
+    assert.equal(response.status, 404);
   });
 
   it('GET /api/orders rejects invalid status filter with 400', async (testContext) => {

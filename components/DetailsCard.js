@@ -11,6 +11,7 @@ export default function DetailsCard({
   subtitle,
   reportHref,
   reportLabel = 'View Full Report',
+  wide = false,
   children,
 }) {
   useEffect(() => {
@@ -39,7 +40,9 @@ export default function DetailsCard({
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl border border-white/15 bg-gce-dark p-6 text-white shadow-2xl"
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-white/15 bg-gce-dark p-6 text-white shadow-2xl transition-all ${
+          wide ? 'max-w-2xl' : 'max-w-lg'
+        }`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div>

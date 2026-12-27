@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   AMMAN_GEOFENCE,
   calculateDistanceKm,
+  calculateRouteDistanceKm,
   getDistanceFromAmmanKm,
   isOutsideGeofence,
 } from '../lib/geofence.js';
@@ -38,6 +39,27 @@ describe('Amman Geofence & Haversine Distance Calculations', () => {
     assert.ok(
       distanceKm >= 20 && distanceKm <= 23,
       `Expected 20-23 km, received ${distanceKm.toFixed(2)} km`
+    );
+  });
+
+  it('returns 0 km from calculateRouteDistanceKm for empty or single-point trails', () => {
+    assert.equal(calculateRouteDistanceKm([]), 0);
+    assert.equal(
+      calculateRouteDistanceKm([{ lat: 31.9539, lng: 35.9106 }]),
+      0
+    );
+  });
+
+  it('sums consecutive GPS points in calculateRouteDistanceKm accurately', () => {
+    const routePoints = [
+      { lat: 31.9539, lng: 35.9106 },
+      { lat: 31.9496, lng: 35.8878 },
+      { lat: 32.0728, lng: 36.088 },
+    ];
+    const totalKm = calculateRouteDistanceKm(routePoints);
+    assert.ok(
+      totalKm >= 24 && totalKm <= 27,
+      `Expected 24-27 km total route, received ${totalKm.toFixed(2)} km`
     );
   });
 });

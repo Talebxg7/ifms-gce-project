@@ -1,4 +1,5 @@
 import { ClerkProvider } from '@clerk/nextjs';
+import 'leaflet/dist/leaflet.css';
 import './globals.css';
 
 export const metadata = {

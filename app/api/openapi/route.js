@@ -106,6 +106,27 @@ const OPENAPI_SPEC = {
         },
       },
     },
+    '/api/trips/{id}/trail': {
+      get: {
+        tags: ['Trips'],
+        summary: 'Fetch saved GPS route trail for a completed trip',
+        parameters: [
+          {
+            name: 'id',
+            in: 'path',
+            required: true,
+            schema: { type: 'integer', example: 35 },
+            description: 'Completed Trip ID',
+          },
+        ],
+        responses: {
+          200: { description: 'Trip GPS trail points returned in chronological order' },
+          400: { description: 'Invalid trip ID' },
+          401: { description: 'Unauthorized (requires API key, admin/manager, or trip owner)' },
+          404: { description: 'Trip not found' },
+        },
+      },
+    },
     '/api/orders': {
       get: {
         tags: ['Movement Orders'],

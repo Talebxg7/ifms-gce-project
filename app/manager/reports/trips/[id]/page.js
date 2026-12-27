@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { requirePermission } from '@/lib/auth';
 import { getTripById } from '@/lib/db/trips';
 import PrintReportButton from '@/components/PrintReportButton';
+import TripTrailButton from '@/components/TripTrailButton';
 import { formatDateTime, formatDuration } from '@/lib/dateFormat';
 
 export default async function SingleTripReportPage({ params }) {
@@ -81,13 +82,14 @@ export default async function SingleTripReportPage({ params }) {
             <p>
               <span className="text-blue-200">Purpose:</span> {trip.purpose}
             </p>
+
             <p>
               <span className="text-blue-200">Started:</span>{' '}
-              {formatDuration(trip.started_at)}
+              {formatDateTime(trip.started_at)}
             </p>
             <p>
               <span className="text-blue-200">Completed:</span>{' '}
-              {formatDuration(trip.ended_at)}
+              {formatDateTime(trip.ended_at)}
             </p>
           </div>
         </section>
@@ -116,6 +118,16 @@ export default async function SingleTripReportPage({ params }) {
           </div>
         </section>
       </div>
+
+      <section className="rounded-xl border border-white/10 bg-white/10 p-5">
+        <h3 className="text-base font-semibold">Saved GPS Route Trail</h3>
+        <TripTrailButton
+          tripId={trip.id}
+          hasTrail={trip.hasTrail}
+          origin={trip.origin}
+          destination={trip.destination}
+        />
+      </section>
     </div>
   );
 }

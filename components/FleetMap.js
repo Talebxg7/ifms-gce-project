@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap , Polyline } from 'react-leaflet';
 import { AMMAN_GEOFENCE } from '@/lib/geofence';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 
 const STATUS_COLORS = {
   moving: '#16a34a',
@@ -86,11 +85,15 @@ export default function FleetMap({
     <MapContainer
       center={[31.9539, 35.9106]}
       zoom={11}
-      className="h-[480px] w-full rounded-xl"
+      minZoom={2}
+      maxBounds={[[-85, -180], [85, 180]]}
+      maxBoundsViscosity={1.0}
+      className="h-[480px] w-full overflow-hidden rounded-xl"
     >
       <TileLayer
         attribution="&copy; OpenStreetMap contributors"
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        noWrap={true}
       />
 
       <MapController vehicle={selectedVehicle} flyTrigger={flyTrigger} />

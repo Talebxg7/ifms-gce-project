@@ -12,6 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import DetailsCard from './DetailsCard';
+import TripTrailButton from './TripTrailButton';
 import FilterChips from './ui/FilterChips';
 import {
   parseUtcDate,
@@ -45,6 +46,12 @@ export default function DriverTripsClient({ driverName, trips }) {
   const [last30DaysOnly, setLast30DaysOnly] = useState(false);
   const [periodFilter, setPeriodFilter] = useState('all');
   const [selectedTrip, setSelectedTrip] = useState(null);
+  const [showTrail, setShowTrail] = useState(false);
+
+  function handleCloseModal() {
+    setSelectedTrip(null);
+    setShowTrail(false);
+  }
 
   const nowTime = Date.now();
   const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
@@ -362,7 +369,8 @@ export default function DriverTripsClient({ driverName, trips }) {
 
       <DetailsCard
         isOpen={Boolean(selectedTrip)}
-        onClose={() => setSelectedTrip(null)}
+        onClose={handleCloseModal}
+        wide={showTrail}
         title={selectedTrip ? `Trip #${selectedTrip.id}` : ''}
         subtitle={
           selectedTrip
@@ -371,40 +379,51 @@ export default function DriverTripsClient({ driverName, trips }) {
         }
       >
         {selectedTrip && (
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-xl bg-white/5 p-3">
-              <p className="text-xs text-blue-200">Vehicle</p>
-              <p className="mt-1 font-semibold">{selectedTrip.plate}</p>
+          <>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="rounded-xl bg-white/5 p-3">
+                <p className="text-xs text-blue-200">Vehicle</p>
+                <p className="mt-1 font-semibold">{selectedTrip.plate}</p>
+              </div>
+              <div className="rounded-xl bg-white/5 p-3">
+                <p className="text-xs text-blue-200">Purpose</p>
+                <p className="mt-1 font-semibold">{selectedTrip.purpose}</p>
+              </div>
+              <div className="rounded-xl bg-white/5 p-3">
+                <p className="text-xs text-blue-200">Distance</p>
+                <p className="mt-1 font-semibold">{selectedTrip.distance_km} km</p>
+              </div>
+              <div className="rounded-xl bg-white/5 p-3">
+                <p className="text-xs text-blue-200">Duration</p>
+                <p className="mt-1 font-semibold">
+                  {formatMinutes(
+                    getTripMinutes(selectedTrip.started_at, selectedTrip.ended_at)
+                  )}
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/5 p-3">
+                <p className="text-xs text-blue-200">Started At</p>
+                <p className="mt-1 font-semibold">
+                  {formatFullDateTime(selectedTrip.started_at)}
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/5 p-3">
+                <p className="text-xs text-blue-200">Completed At</p>
+                <p className="mt-1 font-semibold">
+                  {formatFullDateTime(selectedTrip.ended_at)}
+                </p>
+              </div>
             </div>
-            <div className="rounded-xl bg-white/5 p-3">
-              <p className="text-xs text-blue-200">Purpose</p>
-              <p className="mt-1 font-semibold">{selectedTrip.purpose}</p>
-            </div>
-            <div className="rounded-xl bg-white/5 p-3">
-              <p className="text-xs text-blue-200">Distance</p>
-              <p className="mt-1 font-semibold">{selectedTrip.distance_km} km</p>
-            </div>
-            <div className="rounded-xl bg-white/5 p-3">
-              <p className="text-xs text-blue-200">Duration</p>
-              <p className="mt-1 font-semibold">
-                {formatMinutes(
-                  getTripMinutes(selectedTrip.started_at, selectedTrip.ended_at)
-                )}
-              </p>
-            </div>
-            <div className="rounded-xl bg-white/5 p-3">
-              <p className="text-xs text-blue-200">Started At</p>
-              <p className="mt-1 font-semibold">
-                {formatFullDateTime(selectedTrip.started_at)}
-              </p>
-            </div>
-            <div className="rounded-xl bg-white/5 p-3">
-              <p className="text-xs text-blue-200">Completed At</p>
-              <p className="mt-1 font-semibold">
-                {formatFullDateTime(selectedTrip.ended_at)}
-              </p>
-            </div>
-          </div>
+
+            <TripTrailButton
+              key={selectedTrip.id}
+              tripId={trip.id}
+              hasTrail={trip.hasTrail}
+              origin={selectedTrip.origin}
+              destination={selectedTrip.destination}
+              onToggle={setShowTrail}
+            />
+          </>
         )}
       </DetailsCard>
     </div>

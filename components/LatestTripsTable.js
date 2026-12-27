@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import DetailsCard from './DetailsCard';
+import TripTrailButton from './TripTrailButton';
 import { useState } from 'react';
 
 export function formatTripDate(dateText) {
@@ -38,6 +39,17 @@ export function formatTripDuration(startedAt, endedAt) {
 
 export default function LatestTripsTable({ trips }) {
   const [selectedTrip, setSelectedTrip] = useState(null);
+  const [showTrail, setShowTrail] = useState(false);
+
+  function handleSelectTrip(trip) {
+    setSelectedTrip(trip);
+    setShowTrail(false);
+  }
+
+  function handleCloseModal() {
+    setSelectedTrip(null);
+    setShowTrail(false);
+  }
 
   return (
     <section className="rounded-xl border border-white/10 bg-white/10 p-5">
@@ -70,8 +82,8 @@ export default function LatestTripsTable({ trips }) {
           <tbody className="divide-y divide-white/10">
             {trips.map((trip) => (
               <tr key={trip.id}
-                  onClick={()=> setSelectedTrip(trip)}
-                  className="odd:bg-white/[0.04] hover:bg-white/10">
+                  onClick={() => handleSelectTrip(trip)}
+                  className="cursor-pointer odd:bg-white/[0.04] hover:bg-white/10">
                 <td className="py-2.5 pr-3 text-blue-200">
                   {formatTripDate(trip.started_at)}
                 </td>
@@ -102,7 +114,8 @@ export default function LatestTripsTable({ trips }) {
       </div>
       <DetailsCard
   isOpen={Boolean(selectedTrip)}
-  onClose={() => setSelectedTrip(null)}
+  onClose={handleCloseModal}
+  wide={showTrail}
   title={selectedTrip ? `Trip #${selectedTrip.id}` : ''}
   subtitle={
     selectedTrip
@@ -115,44 +128,55 @@ export default function LatestTripsTable({ trips }) {
   reportLabel="View Trip Report"
 >
   {selectedTrip && (
-    <div className="grid grid-cols-2 gap-3 text-sm">
-      <div>
-        <p className="text-xs text-blue-200">Driver</p>
-        <p className="font-semibold">{selectedTrip.driver_name}</p>
+    <>
+      <div className="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <p className="text-xs text-blue-200">Driver</p>
+          <p className="font-semibold">{selectedTrip.driver_name}</p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">Vehicle</p>
+          <p className="font-semibold">{selectedTrip.plate}</p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">From</p>
+          <p className="font-semibold">{selectedTrip.origin}</p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">Destination</p>
+          <p className="font-semibold">{selectedTrip.destination}</p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">Purpose</p>
+          <p className="font-semibold">{selectedTrip.purpose}</p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">Distance</p>
+          <p className="font-semibold">{selectedTrip.distance_km} km</p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">Duration</p>
+          <p className="font-semibold">
+            {formatTripDuration(selectedTrip.started_at, selectedTrip.ended_at)}
+          </p>
+        </div>
+        <div>
+          <p className="text-xs text-blue-200">Date</p>
+          <p className="font-semibold">
+            {formatTripDate(selectedTrip.started_at)}
+          </p>
+        </div>
       </div>
-      <div>
-        <p className="text-xs text-blue-200">Vehicle</p>
-        <p className="font-semibold">{selectedTrip.plate}</p>
-      </div>
-      <div>
-        <p className="text-xs text-blue-200">From</p>
-        <p className="font-semibold">{selectedTrip.origin}</p>
-      </div>
-      <div>
-        <p className="text-xs text-blue-200">Destination</p>
-        <p className="font-semibold">{selectedTrip.destination}</p>
-      </div>
-      <div>
-        <p className="text-xs text-blue-200">Purpose</p>
-        <p className="font-semibold">{selectedTrip.purpose}</p>
-      </div>
-      <div>
-        <p className="text-xs text-blue-200">Distance</p>
-        <p className="font-semibold">{selectedTrip.distance_km} km</p>
-      </div>
-      <div>
-        <p className="text-xs text-blue-200">Duration</p>
-        <p className="font-semibold">
-          {formatTripDuration(selectedTrip.started_at, selectedTrip.ended_at)}
-        </p>
-      </div>
-      <div>
-        <p className="text-xs text-blue-200">Date</p>
-        <p className="font-semibold">
-          {formatTripDate(selectedTrip.started_at)}
-        </p>
-      </div>
-    </div>
+
+      <TripTrailButton
+        key={selectedTrip.id}
+        tripId={selectedTrip.id}
+        hasTrail={selectedTrip.hasTrail}
+        origin={selectedTrip.origin}
+        destination={selectedTrip.destination}
+        onToggle={setShowTrail}
+      />
+    </>
   )}
 </DetailsCard>
     </section>

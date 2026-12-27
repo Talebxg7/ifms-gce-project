@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { formatTripDate, formatTripDuration } from '@/components/LatestTripsTable';
+import DetailsCard from './DetailsCard';
+import TripTrailButton from './TripTrailButton';
 
 const ROWS_PER_PAGE = 6;
 
@@ -10,6 +12,18 @@ export default function TripHistoryClient({ trips, drivers, vehicles }) {
   const [selectedDriverId, setSelectedDriverId] = useState('all');
   const [selectedVehicleId, setSelectedVehicleId] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedTrip, setSelectedTrip] = useState(null);
+  const [showTrail, setShowTrail] = useState(false);
+
+  function handleSelectTrip(trip) {
+    setSelectedTrip(trip);
+    setShowTrail(false);
+  }
+
+  function handleCloseModal() {
+    setSelectedTrip(null);
+    setShowTrail(false);
+  }
 
   const filteredTrips = trips.filter((trip) => {
     const matchesDate = !selectedDate || trip.started_at.startsWith(selectedDate);
@@ -119,7 +133,11 @@ export default function TripHistoryClient({ trips, drivers, vehicles }) {
 
           <tbody className="divide-y divide-white/10">
             {paginatedTrips.map((trip) => (
-              <tr key={trip.id} className="odd:bg-white/[0.04] hover:bg-white/10">
+              <tr
+                key={trip.id}
+                onClick={() => handleSelectTrip(trip)}
+                className="cursor-pointer odd:bg-white/[0.04] hover:bg-white/10"
+              >
                 <td className="py-2.5 pr-3 text-blue-200">
                   {formatTripDate(trip.started_at)}
                 </td>
@@ -176,6 +194,74 @@ export default function TripHistoryClient({ trips, drivers, vehicles }) {
           </button>
         </div>
       </div>
+
+      <DetailsCard
+        isOpen={Boolean(selectedTrip)}
+        onClose={handleCloseModal}
+        wide={showTrail}
+        title={selectedTrip ? `Trip #${selectedTrip.id}` : ''}
+        subtitle={
+          selectedTrip
+            ? `${selectedTrip.origin} → ${selectedTrip.destination}`
+            : ''
+        }
+        reportHref={
+          selectedTrip ? `/manager/reports/trips/${selectedTrip.id}` : null
+        }
+        reportLabel="View Trip Report"
+      >
+        {selectedTrip && (
+          <>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <p className="text-xs text-blue-200">Driver</p>
+                <p className="font-semibold">{selectedTrip.driver_name}</p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">Vehicle</p>
+                <p className="font-semibold">{selectedTrip.plate}</p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">From</p>
+                <p className="font-semibold">{selectedTrip.origin}</p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">Destination</p>
+                <p className="font-semibold">{selectedTrip.destination}</p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">Purpose</p>
+                <p className="font-semibold">{selectedTrip.purpose}</p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">Distance</p>
+                <p className="font-semibold">{selectedTrip.distance_km} km</p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">Duration</p>
+                <p className="font-semibold">
+                  {formatTripDuration(selectedTrip.started_at, selectedTrip.ended_at)}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-blue-200">Date</p>
+                <p className="font-semibold">
+                  {formatTripDate(selectedTrip.started_at)}
+                </p>
+              </div>
+            </div>
+
+            <TripTrailButton
+              key={selectedTrip.id}
+              tripId={selectedTrip.id}
+              hasTrail={selectedTrip.hasTrail}
+              origin={selectedTrip.origin}
+              destination={selectedTrip.destination}
+              onToggle={setShowTrail}
+            />
+          </>
+        )}
+      </DetailsCard>
     </section>
   );
 }
