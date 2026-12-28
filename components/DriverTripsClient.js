@@ -28,14 +28,17 @@ function getDayGroupLabel(dateText) {
     return 'EARLIER';
   }
 
-  const now = new Date();
+  const ammanDayFormatter = { timeZone: 'Asia/Amman' };
   const isToday =
-    parsedDate.getFullYear() === now.getFullYear() &&
-    parsedDate.getMonth() === now.getMonth() &&
-    parsedDate.getDate() === now.getDate();
+    parsedDate.toLocaleDateString('en-CA', ammanDayFormatter) ===
+    new Date().toLocaleDateString('en-CA', ammanDayFormatter);
 
   const shortDate = parsedDate
-    .toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    .toLocaleDateString('en-US', {
+      timeZone: 'Asia/Amman',
+      month: 'short',
+      day: 'numeric',
+    })
     .toUpperCase();
 
   return isToday ? `TODAY · ${shortDate}` : `EARLIER · ${shortDate}`;
@@ -417,8 +420,8 @@ export default function DriverTripsClient({ driverName, trips }) {
 
             <TripTrailButton
               key={selectedTrip.id}
-              tripId={trip.id}
-              hasTrail={trip.hasTrail}
+              tripId={selectedTrip.id}
+              hasTrail={selectedTrip.hasTrail}
               origin={selectedTrip.origin}
               destination={selectedTrip.destination}
               onToggle={setShowTrail}

@@ -11,6 +11,7 @@ export function formatTripDate(dateText) {
 
   const parsedDate = new Date(dateText.replace(' ', 'T') + 'Z');
   return parsedDate.toLocaleString('en-US', {
+    timeZone: 'Asia/Amman',
     month: 'short',
     day: 'numeric',
     hour: '2-digit',

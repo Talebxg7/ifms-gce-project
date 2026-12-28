@@ -8,7 +8,7 @@ const OPENAPI_SPEC = {
     description:
       'REST API for live GPS telemetry, vehicles, completed trips, and movement orders. Authenticate using a Clerk session or the x-api-key header (dev default: gce-demo-api-key).',
   },
-  servers: [{ url: 'http://localhost:3000', description: 'Local Dev Server' }],
+  servers: [{ url: '/', description: 'Current Server' }],
   components: {
     securitySchemes: {
       ApiKeyAuth: {
