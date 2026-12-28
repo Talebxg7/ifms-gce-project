@@ -11,7 +11,7 @@ A full-stack fleet management web app inspired by **GCE Jordan's Integrated Flee
 
 - **Role-Based Access Control (Clerk Auth):** Three roles  **Admin** (`/admin`), **Manager** (`/manager`), and **Driver** (`/driver`) Same password for all users = demo1234 . Admins can create custom **Access Roles**, manage manager accounts, and control which pages each manager can see.
 - **Live Fleet Map & Geofencing:** Interactive OpenStreetMap view of Amman with live vehicle pins, a **15 km Amman geofence** (auto-alerts when a vehicle exits, speeds, or runs low on fuel), and a live movement simulator.
-- **GPS Route Tracking & Trip Replay:** Records active trip GPS points, calculates real trip distance using the **Haversine formula**, and lets managers and drivers replay any completed route with **"Show Trip Trail"** (using indexed `first_location_id` / `last_location_id` lookups).
+- **GPS Route Tracking & Trip Replay:** Records active trip GPS points, lets managers and drivers replay any completed route with **"Show Trip Trail"** (using indexed `first_location_id` / `last_location_id` lookups).
 - **Full Trip Lifecycle:** Drivers request a vehicle → Managers approve/reject → Drivers click **Start Trip** → live tracking begins → Drivers mark the trip **Completed** and return the vehicle to the shared fleet.
 - **Driver Portal & Analytics:** Clean **My Trips** history, **My Stats** dashboard (Safety Score, fuel efficiency, top destinations), plus Manager **Insights & Reports** with **CSV** and **PDF** export.
 - **REST API + Swagger UI + Tests:** 7 REST endpoints documented with OpenAPI 3.0.3 (`/api-docs`), Postman-ready, and covered by an automated test suite (`npm test`).
